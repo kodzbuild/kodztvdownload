@@ -194,6 +194,20 @@
     color: var(--cyan); background: rgba(0,212,255,.08); border: 1px dashed rgba(0,212,255,.45);
     word-break: break-all;
   }
+  .code-big { font-size: 26px; letter-spacing: .12em; padding: 10px 18px; }
+  .alt { margin-top: 10px !important; font-size: 14px; }
+  .alt span { color: var(--text); font-weight: 600; word-break: break-all; }
+  .tvcode {
+    display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    margin-top: 22px; padding: 12px 18px; border-radius: 14px;
+    background: rgba(0,212,255,.06); border: 1px dashed rgba(0,212,255,.45);
+    color: var(--muted); font-size: 15px;
+  }
+  .tvcode b { color: var(--text); }
+  .tvcode strong {
+    font: 800 24px ui-monospace, "Cascadia Mono", Consolas, monospace;
+    letter-spacing: .14em; color: var(--cyan);
+  }
   .tip {
     margin-top: 18px; padding: 14px 18px; border-radius: 12px; font-size: 15px;
     background: rgba(155,48,255,.1); border: 1px solid rgba(155,48,255,.3); color: #d9c8ff;
@@ -318,6 +332,12 @@
         <span>Instalação <b>gratuita</b></span>
       </div>
 
+      <div class="tvcode">
+        <span>Na TV, pelo app <b>Downloader</b>, digite o código</span>
+        <strong class="js-code">2109886</strong>
+        <span>ou acesse <b>aftv.news/2109886</b></span>
+      </div>
+
       <div class="devices" aria-label="Aparelhos compatíveis">
         <span class="chip">Android TV</span>
         <span class="chip">Google TV</span>
@@ -367,9 +387,10 @@
         </div></li>
         <li><div>
           <h4>Baixe o Kodz TV</h4>
-          <p>Abra o Downloader, selecione a barra de endereço e digite exatamente:</p>
-          <span class="code js-url">endereço desta página</span>
+          <p>Abra o Downloader, selecione a barra de endereço e digite o código:</p>
+          <span class="code code-big js-code">2109886</span>
           <p style="margin-top:8px">Aperte <b>Go</b>. Quando a página abrir, clique em <b>Baixar Kodz TV</b>.</p>
+          <p class="alt">Se o código não funcionar, digite o endereço: <span class="js-url">kodzbuild.github.io/kodztvdownload</span></p>
         </div></li>
         <li><div>
           <h4>Instale e abra</h4>
@@ -385,12 +406,12 @@
       <ol class="steps">
         <li><div>
           <h4>Abra o navegador do aparelho</h4>
-          <p>Use o navegador que já vem no TV Box (Chrome, "Browser" ou "Internet"). Se não tiver, instale o <b>Downloader</b> pela Play Store.</p>
+          <p>Use o navegador que já vem no TV Box (Chrome, "Browser" ou "Internet"). Se preferir o <b>Downloader</b> (Play Store), digite só o código <b class="js-code">2109886</b> e pule para o passo 3.</p>
         </div></li>
         <li><div>
           <h4>Acesse esta página</h4>
           <p>Digite o endereço abaixo na barra do navegador:</p>
-          <span class="code js-url">endereço desta página</span>
+          <span class="code js-url">kodzbuild.github.io/kodztvdownload</span>
         </div></li>
         <li><div>
           <h4>Clique em "Baixar Kodz TV"</h4>
@@ -429,9 +450,10 @@
         </div></li>
         <li><div>
           <h4>Baixe o Kodz TV</h4>
-          <p>Abra o Downloader e digite na barra de endereço:</p>
-          <span class="code js-url">endereço desta página</span>
-          <p style="margin-top:8px">Na página, clique em <b>Baixar Kodz TV</b>.</p>
+          <p>Abra o Downloader e digite na barra de endereço o código:</p>
+          <span class="code code-big js-code">2109886</span>
+          <p style="margin-top:8px">Aperte <b>Go</b> e, na página, clique em <b>Baixar Kodz TV</b>.</p>
+          <p class="alt">Se o código não funcionar, digite o endereço: <span class="js-url">kodzbuild.github.io/kodztvdownload</span></p>
         </div></li>
         <li><div>
           <h4>Instale e abra</h4>
@@ -559,6 +581,7 @@
   const APK_LINK = "";
   const APK_NAME = "KodzTV.apk";
   const VERSION = "1.7.0";
+  const DOWNLOADER_CODE = "2109886"; // código do app Downloader (aftv.news)
 
   function releaseLink() {
     if (APK_LINK) return APK_LINK;
@@ -573,6 +596,7 @@
 
   document.querySelectorAll("a.download").forEach(a => a.href = APK);
   document.querySelectorAll("#ver, #ver2, .js-ver").forEach(el => el.textContent = VERSION);
+  document.querySelectorAll(".js-code").forEach(el => el.textContent = DOWNLOADER_CODE);
 
   // endereço para digitar no Downloader, sem "https://" e sem "index.html"
   const here = (location.host + location.pathname).replace(/index\.html$/, "").replace(/\/$/, "");
