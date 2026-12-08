@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kodz TV & Streaming — Download</title>
+<meta name="description" content="Baixe o Kodz TV para Android TV, TV Box, Fire TV e projetores. Passo a passo de instalação.">
+<meta name="theme-color" content="#03040C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Ccircle cx='54' cy='54' r='50' fill='%2305071A'/%3E%3Cpath d='M38 40 62 54 38 68Z' fill='none' stroke='%2300D4FF' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M62.6 31.4a32 32 0 0 1 0 45.2' fill='none' stroke='%2300D4FF' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M73.2 20.8a47 47 0 0 1 0 66.4' fill='none' stroke='%239B30FF' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  /* Nome do APK e versão: veja "CONFIGURAÇÃO" no script, no fim do arquivo. */
+  :root {
+    --bg: #03040C;
+    --panel: #0A1029;
+    --panel-2: #070B1F;
+    --line: rgba(120, 150, 255, .16);
+    --cyan: #00D4FF;
+    --blue: #1F6BFF;
+    --purple: #9B30FF;
+    --magenta: #E040FB;
+    --text: #FFFFFF;
+    --muted: #AEB9DA;
+    --ok: #25D366;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(155, 48, 255, .22), transparent 60%),
+      radial-gradient(800px 500px at 0% 10%, rgba(0, 212, 255, .16), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(31, 107, 255, .14), transparent 60%);
+  }
+  a { color: var(--cyan); }
+  .wrap { width: min(1080px, 100% - 40px); margin: 0 auto; }
+
+  /* ---------- topo ---------- */
+  header.top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+  .brand svg { width: 38px; height: 38px; }
+  .brand b { font-size: 22px; font-weight: 900; letter-spacing: -.02em; }
+  .brand small { display: block; font-size: 10px; letter-spacing: .28em; color: var(--muted); font-weight: 700; margin-top: -3px; }
+  nav.top a {
+    color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px;
+    margin-left: 22px;
+  }
+  nav.top a:hover { color: var(--text); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center;
+    padding: 40px 0 70px;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(0, 212, 255, .08); border: 1px solid rgba(0, 212, 255, .3);
+    color: var(--cyan); font-size: 13px; font-weight: 700; letter-spacing: .04em;
+  }
+  .badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+  h1 {
+    font-size: clamp(38px, 6vw, 64px); line-height: 1.04; letter-spacing: -.035em;
+    margin: 18px 0 16px; font-weight: 900;
+  }
+  h1 span {
+    background: linear-gradient(90deg, var(--cyan), var(--blue) 45%, var(--purple) 80%, var(--magenta));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lead { color: var(--muted); font-size: 18px; max-width: 520px; margin: 0 0 30px; }
+
+  .download {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 18px 30px; border-radius: 16px;
+    background: linear-gradient(90deg, var(--cyan), var(--blue) 50%, var(--purple));
+    color: #fff; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: .01em;
+    box-shadow: 0 10px 40px rgba(31, 107, 255, .45), inset 0 1px 0 rgba(255,255,255,.25);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .download:hover, .download:focus-visible {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 14px 50px rgba(0, 212, 255, .5), 0 0 0 3px rgba(0, 212, 255, .35);
+    outline: none;
+  }
+  .download svg { width: 26px; height: 26px; flex: none; }
+  .download small { display: block; font-size: 12px; font-weight: 600; opacity: .85; margin-top: 1px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; color: var(--muted); font-size: 14px; }
+  .meta b { color: var(--text); font-weight: 700; }
+
+  .devices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .chip {
+    padding: 7px 13px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    background: rgba(255,255,255,.04); border: 1px solid var(--line); color: var(--muted);
+  }
+
+  /* TV ilustrativa */
+  .tv {
+    position: relative; aspect-ratio: 16 / 10;
+    border-radius: 22px; padding: 12px;
+    background: linear-gradient(145deg, #1a2148, #070a1c);
+    box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(120,150,255,.18), 0 0 80px rgba(155,48,255,.25);
+  }
+  .tv .screen {
+    position: relative; height: 100%; border-radius: 12px; overflow: hidden;
+    background:
+      radial-gradient(400px 220px at 80% 0%, rgba(155,48,255,.35), transparent 70%),
+      radial-gradient(400px 220px at 10% 100%, rgba(0,212,255,.25), transparent 70%),
+      #05071A;
+    display: grid; place-items: center;
+  }
+  .tv .screen svg { width: 46%; filter: drop-shadow(0 0 22px rgba(0,212,255,.45)); }
+  .tv::after {
+    content: ""; position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%);
+    width: 30%; height: 10px; border-radius: 0 0 10px 10px;
+    background: linear-gradient(#1a2148, #0b0f28);
+  }
+  .wave { animation: pulse 2.6s ease-in-out infinite; transform-origin: 40% 50%; }
+  .wave.w2 { animation-delay: .35s; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+  /* ---------- seções ---------- */
+  section { padding: 70px 0; }
+  .eyebrow { color: var(--cyan); font-weight: 800; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
+  h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.025em; line-height: 1.15; margin: 10px 0 12px; }
+  .sub { color: var(--muted); font-size: 17px; max-width: 640px; margin: 0 0 34px; }
+
+  /* tabs */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .tab {
+    appearance: none; cursor: pointer; font: inherit; font-weight: 700; font-size: 15px;
+    padding: 12px 18px; border-radius: 12px; color: var(--muted);
+    background: rgba(255,255,255,.03); border: 1px solid var(--line);
+    transition: all .15s ease;
+  }
+  .tab:hover { color: var(--text); border-color: rgba(0,212,255,.4); }
+  .tab[aria-selected="true"] {
+    color: #fff; border-color: transparent;
+    background: linear-gradient(90deg, rgba(0,212,255,.22), rgba(155,48,255,.28));
+    box-shadow: inset 0 0 0 1px rgba(0,212,255,.5);
+  }
+  .tab:focus-visible { outline: 3px solid rgba(0,212,255,.6); outline-offset: 2px; }
+
+  .panel {
+    border-radius: var(--radius); padding: 30px;
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    border: 1px solid var(--line);
+  }
+  .panel[hidden] { display: none; }
+  .panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 22px; }
+  .panel-head h3 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  .panel-head span { color: var(--muted); font-size: 14px; }
+
+  ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: s; }
+  ol.steps > li {
+    counter-increment: s; position: relative;
+    display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start;
+    padding: 18px; border-radius: 14px;
+    background: rgba(255,255,255,.025); border: 1px solid rgba(120,150,255,.1);
+  }
+  ol.steps > li::before {
+    content: counter(s);
+    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    font-weight: 900; font-size: 18px; color: #fff;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    box-shadow: 0 6px 20px rgba(0,212,255,.25);
+  }
+  ol.steps h4 { margin: 2px 0 4px; font-size: 17px; }
+  ol.steps p { margin: 0; color: var(--muted); }
+  .path {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px;
+    font-size: 14px; font-weight: 600;
+  }
+  .path span {
+    padding: 4px 10px; border-radius: 8px; color: var(--text);
+    background: rgba(31,107,255,.16); border: 1px solid rgba(31,107,255,.35);
+  }
+  .path em { color: var(--muted); font-style: normal; }
+  .code {
+    display: inline-block; margin-top: 8px; padding: 8px 14px; border-radius: 10px;
+    font: 700 18px ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .02em;
+    color: var(--cyan); background: rgba(0,212,255,.08); border: 1px dashed rgba(0,212,255,.45);
+    word-break: break-all;
+  }
+  .tip {
+    margin-top: 18px; padding: 14px 18px; border-radius: 12px; font-size: 15px;
+    background: rgba(155,48,255,.1); border: 1px solid rgba(155,48,255,.3); color: #d9c8ff;
+  }
+  .tip b { color: #fff; }
+
+  /* requisitos */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    padding: 24px; border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    border: 1px solid var(--line);
+  }
+  .card .ico {
+    width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px;
+    background: rgba(0,212,255,.1); border: 1px solid rgba(0,212,255,.3);
+  }
+  .card .ico svg { width: 24px; height: 24px; stroke: var(--cyan); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card h4 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* FAQ */
+  details {
+    border-radius: 14px; margin-bottom: 10px;
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    border: 1px solid var(--line);
+  }
+  summary {
+    cursor: pointer; list-style: none; padding: 18px 22px; font-weight: 700; font-size: 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 22px; color: var(--cyan); font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  details > div { padding: 0 22px 20px; color: var(--muted); }
+  details > div p { margin: 0 0 8px; }
+
+  /* CTA final */
+  .cta {
+    text-align: center; padding: 50px 30px; border-radius: 24px;
+    background:
+      radial-gradient(500px 200px at 50% 0%, rgba(0,212,255,.18), transparent 70%),
+      linear-gradient(180deg, var(--panel), var(--panel-2));
+    border: 1px solid var(--line);
+  }
+  .cta h2 { margin-top: 0; }
+  .cta .sub { margin: 0 auto 28px; }
+  .whats {
+    display: inline-flex; align-items: center; gap: 10px; margin-left: 12px;
+    padding: 17px 24px; border-radius: 16px; text-decoration: none; font-weight: 800; font-size: 17px;
+    color: #fff; background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.5);
+    transition: background .15s ease;
+  }
+  .whats:hover, .whats:focus-visible { background: rgba(37,211,102,.22); outline: none; }
+  .whats svg { width: 22px; height: 22px; fill: var(--ok); }
+
+  footer { padding: 40px 0 50px; color: var(--muted); font-size: 13px; text-align: center; }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 20px; }
+    .tv { max-width: 520px; }
+    .grid3 { grid-template-columns: 1fr; }
+    nav.top { display: none; }
+    .panel { padding: 20px; }
+    ol.steps > li { grid-template-columns: 36px 1fr; gap: 12px; padding: 14px; }
+    ol.steps > li::before { width: 36px; height: 36px; font-size: 16px; }
+    .whats { margin: 14px 0 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wave { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 108 108">
+    <circle cx="54" cy="54" r="50" fill="#05071A"/>
+    <path d="M38 40 62 54 38 68Z" fill="none" stroke="#00D4FF" stroke-width="6" stroke-linejoin="round"/>
+    <path class="wave" d="M62.6 31.4a32 32 0 0 1 0 45.2" fill="none" stroke="#00D4FF" stroke-width="6" stroke-linecap="round"/>
+    <path class="wave w2" d="M73.2 20.8a47 47 0 0 1 0 66.4" fill="none" stroke="#9B30FF" stroke-width="6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="dl" viewBox="0 0 24 24">
+    <path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="wa" viewBox="0 0 24 24">
+    <path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.1.8.83-3-.2-.31a8.2 8.2 0 1 1 6.97 3.84Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.96-.14.17-.29.19-.54.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.86 4.86 0 0 0 1.02 2.58 11.1 11.1 0 0 0 4.25 3.76c1.58.68 2.2.74 2.99.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.23-.17-.48-.29Z"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <div><b>Kodz</b><small>TV &amp; STREAMING</small></div>
+    </a>
+    <nav class="top" aria-label="Seções">
+      <a href="#instalar">Como instalar</a>
+      <a href="#requisitos">Requisitos</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <main>
+  <div class="hero">
+    <div>
+      <span class="badge"><i></i> VERSÃO <span id="ver">1.7.0</span> DISPONÍVEL</span>
+      <h1>Sua TV <span>completa</span><br>em um só app.</h1>
+      <p class="lead">Canais ao vivo, filmes e séries com visual pensado para a tela grande e o controle remoto. Baixe e instale em poucos minutos.</p>
+
+      <a class="download" id="download" href="KodzTV.apk" download>
+        <svg aria-hidden="true"><use href="#dl"/></svg>
+        <span>Baixar Kodz TV<small>Arquivo APK para Android</small></span>
+      </a>
+
+      <div class="meta">
+        <span>Versão <b id="ver2">1.7.0</b></span>
+        <span>Android <b>5.0 ou superior</b></span>
+        <span>Instalação <b>gratuita</b></span>
+      </div>
+
+      <div class="devices" aria-label="Aparelhos compatíveis">
+        <span class="chip">Android TV</span>
+        <span class="chip">Google TV</span>
+        <span class="chip">TV Box</span>
+        <span class="chip">Fire TV Stick</span>
+        <span class="chip">Projetores Android</span>
+        <span class="chip">Celular e tablet</span>
+      </div>
+    </div>
+
+    <div class="tv" aria-hidden="true">
+      <div class="screen"><svg><use href="#logo"/></svg></div>
+    </div>
+  </div>
+  </main>
+
+  <!-- ================= COMO INSTALAR ================= -->
+  <section id="instalar">
+    <div class="eyebrow">Passo a passo</div>
+    <h2>Como instalar</h2>
+    <p class="sub">O Kodz TV é instalado por arquivo APK, fora da loja. Por isso, o aparelho pede uma permissão chamada <b>"fontes desconhecidas"</b>. Escolha o seu aparelho:</p>
+
+    <div class="tabs" role="tablist" aria-label="Escolha o aparelho">
+      <button class="tab" role="tab" id="t-tv" aria-controls="p-tv" aria-selected="true">Android TV / Google TV</button>
+      <button class="tab" role="tab" id="t-box" aria-controls="p-box" aria-selected="false" tabindex="-1">TV Box / Projetor</button>
+      <button class="tab" role="tab" id="t-fire" aria-controls="p-fire" aria-selected="false" tabindex="-1">Fire TV Stick</button>
+      <button class="tab" role="tab" id="t-cel" aria-controls="p-cel" aria-selected="false" tabindex="-1">Celular / Tablet</button>
+    </div>
+
+    <!-- Android TV / Google TV -->
+    <div class="panel" role="tabpanel" id="p-tv" aria-labelledby="t-tv">
+      <div class="panel-head"><h3>Android TV e Google TV</h3><span>TCL, Philips, Sony, Xiaomi, Chromecast com Google TV…</span></div>
+      <ol class="steps">
+        <li><div>
+          <h4>Instale o app "Downloader"</h4>
+          <p>Abra a <b>Google Play Store</b> na TV, pesquise por <b>Downloader</b> (ícone laranja, da AFTVnews) e instale. Ele é gratuito e serve para baixar arquivos direto na TV.</p>
+        </div></li>
+        <li><div>
+          <h4>Ative o modo desenvolvedor <small style="color:var(--muted);font-weight:500">(só no Google TV)</small></h4>
+          <p>Em aparelhos com Google TV, essa etapa libera a opção de fontes desconhecidas. Vá até o item abaixo e aperte <b>OK 7 vezes</b> seguidas, até aparecer "Você é um desenvolvedor".</p>
+          <div class="path"><span>Configurações</span><em>›</em><span>Sistema</span><em>›</em><span>Sobre</span><em>›</em><span>Build do SO Android TV</span></div>
+        </div></li>
+        <li><div>
+          <h4>Libere as fontes desconhecidas para o Downloader</h4>
+          <p>Ative a chave ao lado de <b>Downloader</b>.</p>
+          <div class="path"><span>Configurações</span><em>›</em><span>Apps</span><em>›</em><span>Segurança e restrições</span><em>›</em><span>Fontes desconhecidas</span></div>
+        </div></li>
+        <li><div>
+          <h4>Baixe o Kodz TV</h4>
+          <p>Abra o Downloader, selecione a barra de endereço e digite exatamente:</p>
+          <span class="code js-url">endereço desta página</span>
+          <p style="margin-top:8px">Aperte <b>Go</b>. Quando a página abrir, clique em <b>Baixar Kodz TV</b>.</p>
+        </div></li>
+        <li><div>
+          <h4>Instale e abra</h4>
+          <p>Ao terminar o download, escolha <b>Instalar</b>. Depois, <b>Abrir</b>. Pronto: o Kodz TV fica na lista de apps da sua TV.</p>
+        </div></li>
+      </ol>
+      <div class="tip"><b>Dica:</b> depois de instalar, volte ao Downloader e apague o arquivo APK para liberar espaço. O app instalado continua funcionando.</div>
+    </div>
+
+    <!-- TV Box -->
+    <div class="panel" role="tabpanel" id="p-box" aria-labelledby="t-box" hidden>
+      <div class="panel-head"><h3>TV Box e projetores Android</h3><span>MXQ, X96, Tanix, H96, projetores com Android…</span></div>
+      <ol class="steps">
+        <li><div>
+          <h4>Abra o navegador do aparelho</h4>
+          <p>Use o navegador que já vem no TV Box (Chrome, "Browser" ou "Internet"). Se não tiver, instale o <b>Downloader</b> pela Play Store.</p>
+        </div></li>
+        <li><div>
+          <h4>Acesse esta página</h4>
+          <p>Digite o endereço abaixo na barra do navegador:</p>
+          <span class="code js-url">endereço desta página</span>
+        </div></li>
+        <li><div>
+          <h4>Clique em "Baixar Kodz TV"</h4>
+          <p>Se aparecer o aviso <i>"este tipo de arquivo pode ser perigoso"</i>, escolha <b>Baixar mesmo assim</b>.</p>
+        </div></li>
+        <li><div>
+          <h4>Permita fontes desconhecidas</h4>
+          <p>Ao abrir o APK, o aparelho vai pedir permissão. Toque em <b>Configurações</b> e ative <b>Permitir desta fonte</b>, depois volte.</p>
+          <p style="margin-top:8px">Em TV Box mais antigos (Android 7 ou anterior), a opção fica em:</p>
+          <div class="path"><span>Configurações</span><em>›</em><span>Segurança</span><em>›</em><span>Fontes desconhecidas</span><em>›</em><span>Ativar</span></div>
+        </div></li>
+        <li><div>
+          <h4>Instale e abra</h4>
+          <p>Toque em <b>Instalar</b> e, em seguida, em <b>Abrir</b>.</p>
+        </div></li>
+      </ol>
+      <div class="tip"><b>Sem internet no navegador?</b> Baixe o APK no computador, copie para um <b>pen drive</b>, conecte no TV Box e abra o arquivo pelo gerenciador de arquivos (ex.: "Arquivos", "File Manager" ou "X-plore").</div>
+    </div>
+
+    <!-- Fire TV -->
+    <div class="panel" role="tabpanel" id="p-fire" aria-labelledby="t-fire" hidden>
+      <div class="panel-head"><h3>Amazon Fire TV Stick</h3><span>Fire TV Stick, Stick Lite, 4K e Cube</span></div>
+      <ol class="steps">
+        <li><div>
+          <h4>Instale o app "Downloader"</h4>
+          <p>Na tela inicial, vá em <b>Encontrar › Pesquisar</b>, digite <b>Downloader</b> e instale o app laranja.</p>
+        </div></li>
+        <li><div>
+          <h4>Ative as opções do desenvolvedor</h4>
+          <p>Se o menu "Opções do desenvolvedor" não aparecer, entre em <b>Sobre</b> e aperte <b>OK 7 vezes</b> sobre o nome do seu Fire TV.</p>
+          <div class="path"><span>Configurações</span><em>›</em><span>Minha Fire TV</span><em>›</em><span>Sobre</span></div>
+        </div></li>
+        <li><div>
+          <h4>Libere apps desconhecidos para o Downloader</h4>
+          <div class="path"><span>Minha Fire TV</span><em>›</em><span>Opções do desenvolvedor</span><em>›</em><span>Instalar apps desconhecidos</span><em>›</em><span>Downloader: ATIVADO</span></div>
+        </div></li>
+        <li><div>
+          <h4>Baixe o Kodz TV</h4>
+          <p>Abra o Downloader e digite na barra de endereço:</p>
+          <span class="code js-url">endereço desta página</span>
+          <p style="margin-top:8px">Na página, clique em <b>Baixar Kodz TV</b>.</p>
+        </div></li>
+        <li><div>
+          <h4>Instale e abra</h4>
+          <p>Escolha <b>Instalar</b> e depois <b>Abrir</b>. Para achar o app depois, segure o botão <b>Home</b> e vá em <b>Apps</b>.</p>
+        </div></li>
+      </ol>
+    </div>
+
+    <!-- Celular -->
+    <div class="panel" role="tabpanel" id="p-cel" aria-labelledby="t-cel" hidden>
+      <div class="panel-head"><h3>Celular e tablet Android</h3><span>Samsung, Motorola, Xiaomi e outros</span></div>
+      <ol class="steps">
+        <li><div>
+          <h4>Toque em "Baixar Kodz TV"</h4>
+          <p>No topo desta página. Se o navegador avisar que o arquivo pode ser perigoso, toque em <b>Baixar mesmo assim</b>.</p>
+        </div></li>
+        <li><div>
+          <h4>Abra o arquivo baixado</h4>
+          <p>Toque na notificação de download concluído ou abra o app <b>Arquivos › Downloads</b>.</p>
+        </div></li>
+        <li><div>
+          <h4>Permita instalar desta fonte</h4>
+          <p>Quando aparecer o aviso, toque em <b>Configurações</b>, ative <b>Permitir desta fonte</b> e volte.</p>
+          <div class="path"><span>Configurações</span><em>›</em><span>Apps</span><em>›</em><span>Acesso especial</span><em>›</em><span>Instalar apps desconhecidos</span></div>
+        </div></li>
+        <li><div>
+          <h4>Instale e abra</h4>
+          <p>Toque em <b>Instalar</b>. Se o Play Protect mostrar um alerta, toque em <b>Mais detalhes › Instalar mesmo assim</b>.</p>
+        </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= REQUISITOS ================= -->
+  <section id="requisitos">
+    <div class="eyebrow">Antes de começar</div>
+    <h2>O que você precisa</h2>
+    <p class="sub">Confira se o seu aparelho está pronto para uma boa experiência.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <h4>Android 5.0 ou superior</h4>
+        <p>Funciona em Android TV, Google TV, TV Box, Fire TV, projetores, celulares e tablets.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14 0M1.4 9a16 16 0 0 1 21.2 0M8.5 16.1a6 6 0 0 1 7 0M12 20h.01"/></svg></div>
+        <h4>Internet estável</h4>
+        <p>Recomendamos 10 Mbps para HD e 25 Mbps para Full HD/4K. Prefira cabo ou Wi-Fi 5 GHz.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+        <h4>Usuário e senha</h4>
+        <p>Os dados de acesso são enviados pelo seu revendedor. É só digitar na primeira tela do app.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DÚVIDAS ================= -->
+  <section id="duvidas">
+    <div class="eyebrow">Ajuda</div>
+    <h2>Dúvidas frequentes</h2>
+    <p class="sub">As situações mais comuns na instalação.</p>
+
+    <details>
+      <summary>Apareceu "App não instalado". O que fazer?</summary>
+      <div>
+        <p>Normalmente é porque já existe uma versão antiga do Kodz TV no aparelho. Desinstale a versão antiga e instale de novo.</p>
+        <p>Também pode ser falta de espaço: apague apps ou arquivos que não usa e tente novamente.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Não encontro a opção "Fontes desconhecidas".</summary>
+      <div>
+        <p>No Android 8 ou superior a permissão é dada <b>por aplicativo</b>: procure em <b>Apps › Segurança e restrições</b> ou <b>Acesso especial › Instalar apps desconhecidos</b> e ative para o app que fez o download (Downloader, Chrome ou Arquivos).</p>
+        <p>No Google TV e no Fire TV, ative antes o modo desenvolvedor, como mostrado no passo a passo.</p>
+      </div>
+    </details>
+    <details>
+      <summary>O Play Protect diz que o app é desconhecido. É seguro?</summary>
+      <div>
+        <p>Esse aviso aparece para todo app instalado fora da Play Store, não quer dizer que o arquivo tem vírus. Baixe sempre por esta página oficial e escolha <b>Instalar mesmo assim</b>.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Como atualizo para uma versão nova?</summary>
+      <div>
+        <p>Baixe o APK novamente por esta página e instale por cima. Seu login fica salvo.</p>
+      </div>
+    </details>
+    <details>
+      <summary>O app pede usuário e senha. Onde consigo?</summary>
+      <div>
+        <p>Fale com o suporte pelo WhatsApp para contratar um plano ou receber seus dados de acesso.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section>
+    <div class="cta">
+      <h2>Pronto para começar?</h2>
+      <p class="sub">Baixe agora e, se precisar de ajuda, nosso suporte responde pelo WhatsApp.</p>
+      <a class="download" href="KodzTV.apk" download>
+        <svg aria-hidden="true"><use href="#dl"/></svg>
+        <span>Baixar Kodz TV<small>Versão <span class="js-ver">1.7.0</span></small></span>
+      </a>
+      <a class="whats" href="https://wa.me/5511949703462?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20o%20Kodz%20TV." target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#wa"/></svg>
+        Suporte no WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Kodz TV &amp; Streaming</b> • Suporte: (11) 94970-3462</p>
+    <p>Android, Android TV e Google TV são marcas da Google LLC. Fire TV é marca da Amazon.com, Inc.</p>
+  </footer>
+</div>
+
+<script>
+  // ====== CONFIGURAÇÃO ======
+  // Nome do APK (na mesma pasta deste index.html) ou link completo de um Release do GitHub.
+  const APK = "KodzTV.apk";
+  const VERSION = "1.7.0";
+
+  document.querySelectorAll("a.download").forEach(a => a.href = APK);
+  document.querySelectorAll("#ver, #ver2, .js-ver").forEach(el => el.textContent = VERSION);
+
+  // endereço para digitar no Downloader, sem "https://" e sem "index.html"
+  const here = (location.host + location.pathname).replace(/index\.html$/, "").replace(/\/$/, "");
+  if (location.protocol.startsWith("http") && here) {
+    document.querySelectorAll(".js-url").forEach(el => el.textContent = here);
+  }
+
+  // abas: clique, toque ou setas do controle remoto
+  const tabs = [...document.querySelectorAll(".tab")];
+  function select(tab, focus) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(t));
+    t.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { e.preventDefault(); select(tabs[(i + 1) % tabs.length], true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); select(tabs[(i - 1 + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  // abre já na aba do aparelho, se der para reconhecer
+  const ua = navigator.userAgent;
+  if (/AFT|Fire TV/i.test(ua)) select(document.getElementById("t-fire"));
+  else if (/Android/i.test(ua) && /Mobile/i.test(ua)) select(document.getElementById("t-cel"));
+</script>
+</body>
+</html>
