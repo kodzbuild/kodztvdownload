@@ -553,9 +553,23 @@
 
 <script>
   // ====== CONFIGURAÇÃO ======
-  // Nome do APK (na mesma pasta deste index.html) ou link completo de um Release do GitHub.
-  const APK = "KodzTV.apk";
+  // O APK vem do último Release do GitHub (arquivo "KodzTV.apk").
+  // No GitHub Pages (usuario.github.io/repositorio) o link é montado sozinho.
+  // Para usar outro endereço, escreva o link completo em APK_LINK.
+  const APK_LINK = "";
+  const APK_NAME = "KodzTV.apk";
   const VERSION = "1.7.0";
+
+  function releaseLink() {
+    if (APK_LINK) return APK_LINK;
+    const host = location.hostname;
+    if (!host.endsWith(".github.io")) return APK_NAME; // fora do GitHub: arquivo na mesma pasta
+    const owner = host.replace(".github.io", "");
+    const first = location.pathname.split("/").filter(Boolean)[0];
+    const repo = first && !first.includes(".") ? first : host; // site na raiz: repositório "usuario.github.io"
+    return `https://github.com/${owner}/${repo}/releases/latest/download/${APK_NAME}`;
+  }
+  const APK = releaseLink();
 
   document.querySelectorAll("a.download").forEach(a => a.href = APK);
   document.querySelectorAll("#ver, #ver2, .js-ver").forEach(el => el.textContent = VERSION);
